@@ -31,20 +31,27 @@ const Login = ({ onClose, onLoginSuccess, onRegisterTransition }) => {
         password
       });
 
+      console.log('Login response:', res.data);
       const { token, msg, user } = res.data;
       
       const userRole = user?.role || 'help_seeker';
       const userName = user?.name || 'User';
 
+      console.log('Token received:', token);
+      console.log('User role:', userRole);
+      console.log('User name:', userName);
+
       setMessage(msg);
       setMessageType('success');
       
       setTimeout(() => {
+        console.log('Calling onLoginSuccess');
         onLoginSuccess(token, userRole, userName);
         setMessage('');
       }, 1000);
 
     } catch (err) {
+      console.error('Login error:', err);
       const errorMessage = err.response && err.response.data && err.response.data.msg
                                  ? err.response.data.msg
                                  : 'Login failed. Please check your credentials.';

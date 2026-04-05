@@ -22,8 +22,8 @@ router.post('/register', async (req, res) => {
   const { name, email, contactNumber, password, role } = req.body;
 
   try {
-    // 1. Check if a user with the provided email already exists
-    let user = await User.findOne({ email });
+    // 1. Check if a user with the provided email already exists (convert to lowercase for consistency)
+    let user = await User.findOne({ email: email.toLowerCase() });
     if (user) {
       // If user exists, send a 400 (Bad Request) status with an error message
       return res.status(400).json({ msg: 'User already exists' });
@@ -32,7 +32,7 @@ router.post('/register', async (req, res) => {
     // 2. Create a new User instance using the data from the request
     user = new User({
       name,
-      email,
+      email: email.toLowerCase(), // Convert email to lowercase for consistency
       contactNumber, // Include contactNumber here
       password,
       // Assign role; if no role is provided, default to 'help_seeker'
@@ -85,8 +85,8 @@ router.post('/login', async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    // 1. Check if a user with the provided email exists in the database
-    let user = await User.findOne({ email });
+    // 1. Check if a user with the provided email exists in the database (convert to lowercase for consistency)
+    let user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
       // If no user found, send a 400 (Bad Request) status with an error message
       return res.status(400).json({ msg: 'Invalid Credentials' });
